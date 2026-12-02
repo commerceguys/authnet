@@ -21,7 +21,9 @@ abstract class CreateTransactionRequestTestBase extends TestBase {
   {
     $transactionRequest = new TransactionRequest([
       'transactionType' => $type,
-      'amount' => 5.00,
+      // A random amount, so the sandbox doesn't reject it as a duplicate of a
+      // recent run. At least 5.00: the tests capture and refund 5.00 of it.
+      'amount' => mt_rand(500, 9999) / 100,
     ]);
     $transactionRequest->addPayment(new CreditCard([
       'cardNumber' => $cardNum,
@@ -45,7 +47,9 @@ abstract class CreateTransactionRequestTestBase extends TestBase {
   {
     $transactionRequest = new TransactionRequest([
       'transactionType' => $type,
-      'amount' => 5.00,
+      // A random amount, so the sandbox doesn't reject it as a duplicate of a
+      // recent run. At least 5.00: the tests capture and refund 5.00 of it.
+      'amount' => mt_rand(500, 9999) / 100,
     ]);
     $transactionRequest->addPayment(new BankAccount([
         'accountType' => 'checking',

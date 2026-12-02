@@ -28,7 +28,7 @@ class ARBCreateSubscriptionRequestTest extends TestBase
             'customerProfileId' => '39931060',
             'customerPaymentProfileId' => '36223863',
         ]);
-        $subscription = new Subscription(['amount' => '10.29']);
+        $subscription = new Subscription(['amount' => sprintf('%.2f', mt_rand(100, 9999) / 100)]);
         $subscription->addPaymentSchedule($paymentSchedule);
         $subscription->addProfile($profile);
         $request = new ARBCreateSubscriptionRequest($this->configurationXml, $this->client, $subscription);
