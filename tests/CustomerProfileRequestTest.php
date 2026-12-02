@@ -66,7 +66,7 @@ class CustomerProfileRequestTest extends TestBase
 
         $customerProfileId = $response->profile->customerProfileId;
         $profile = new Profile([
-            'email' => 'exampleUpdated+' . rand(0, 10000) . '@example.com',
+            'email' => 'exampleUpdated+' . mt_rand() . '@example.com',
             'customerProfileId' => $customerProfileId,
         ]);
         $request = new UpdateCustomerProfileRequest($this->configurationXml, $this->client, $profile);

@@ -137,7 +137,7 @@ class CustomerPaymentProfileRequestTest extends TestBase
     public function testCreateCustomerPaymentProfileWithBankAccount()
     {
         $profile = new Profile([
-            'email' => 'example+' . rand(0, 10000) . '@example.com',
+            'email' => 'example+' . mt_rand() . '@example.com',
         ]);
         $request = new CreateCustomerProfileRequest($this->configurationXml, $this->client);
         $request->setProfile($profile);
